@@ -48,4 +48,10 @@ public class KorisnikUslugeServiceImpl implements KorisnikUslugeService {
 		return repo.findByImeContainingIgnoreCase(ime);
 	}
 
+	@Override
+	public Optional<KorisnikUsluge> findById(int id) {
+		// TODO Auto-generated method stub
+		return repo.findById(id);
+	}
+
 }

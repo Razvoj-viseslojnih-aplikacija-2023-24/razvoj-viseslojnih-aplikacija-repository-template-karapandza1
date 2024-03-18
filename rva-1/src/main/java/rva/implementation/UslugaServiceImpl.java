@@ -61,4 +61,10 @@ public class UslugaServiceImpl implements UslugaService {
 		return repo.findByFilijala(filijala);
 	}
 
+	@Override
+	public Optional<Usluga> findById(int id) {
+		// TODO Auto-generated method stub
+		return repo.findById(id);
+	}
+
 }
