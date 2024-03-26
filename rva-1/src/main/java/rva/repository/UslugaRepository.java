@@ -14,7 +14,7 @@ public interface UslugaRepository extends JpaRepository<Usluga, Integer> {
 	
 	List<Usluga> findByProvizijaGreaterThanOrderByProvizijaDesc (double provizija);
 	
-	List<Usluga> findByKorisnikUsluge (KorisnikUsluge korisnik);
+	List<Usluga> findByKorisnik (KorisnikUsluge korisnik);
 	
 	List<Usluga> findByFilijala (Filijala filijala);
 
