@@ -35,7 +35,7 @@ public class UslugaController {
 	private FilijalaService filijalaService;
 	
 	@GetMapping("/usluga/korisnikUsluge/{foreignKey}")
-	public ResponseEntity<?> getUslugeByKorisnici(@PathVariable int foreignKey){
+	public ResponseEntity<?> getUslugeByKorisnici(@PathVariable int foreignKey){	
 		Optional<KorisnikUsluge> korisnik = korisnikService.findById(foreignKey);
 		if(korisnik.isPresent()) {
 			List<Usluga> usluge = service.getByForeignKey(korisnik.get());

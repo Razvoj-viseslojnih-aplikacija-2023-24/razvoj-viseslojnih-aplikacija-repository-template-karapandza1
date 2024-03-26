@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import rva.models.KorisnikUsluge;
 import rva.repository.KorisnikUslugeRepository;
 import rva.services.KorisnikUslugeService;
+
 @Component
 public class KorisnikUslugeServiceImpl implements KorisnikUslugeService {
 	@Autowired

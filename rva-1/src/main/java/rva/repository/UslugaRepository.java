@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository;
 import rva.models.Filijala;
 import rva.models.KorisnikUsluge;
 import rva.models.Usluga;
+
 @Repository
 public interface UslugaRepository extends JpaRepository<Usluga, Integer> {
 	

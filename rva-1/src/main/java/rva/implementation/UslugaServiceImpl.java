@@ -1,4 +1,4 @@
-package rva.implementation;
+	package rva.implementation;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,6 +11,7 @@ import rva.models.KorisnikUsluge;
 import rva.models.Usluga;
 import rva.repository.UslugaRepository;
 import rva.services.UslugaService;
+
 @Component
 public class UslugaServiceImpl implements UslugaService {
 
@@ -63,7 +64,6 @@ public class UslugaServiceImpl implements UslugaService {
 
 	@Override
 	public Optional<Usluga> findById(int id) {
-		// TODO Auto-generated method stub
 		return repo.findById(id);
 	}
 

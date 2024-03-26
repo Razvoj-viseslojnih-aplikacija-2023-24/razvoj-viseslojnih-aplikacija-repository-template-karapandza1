@@ -141,19 +141,6 @@ class KorisnikUslugeControllerIntegrationTest {
 		
 	}
 	
-	//@Test
-//	@Order(7)
-	//void testGetKorisnikUslugeByFK () {
-//		int foreignKey= 1;
-//		ResponseEntity<List<KorisnikUsluge>> response = template
-//				.exchange("/korisnikUsluge/foreignKey/"+foreignKey, HttpMethod.GET,null, new ParameterizedTypeReference<List<KorisnikUsluge>>() {});
-//		List<KorisnikUsluge> korisnici = response.getBody();
-		
-	//	assertEquals(200,response.getStatusCode().value());
-	//	assertTrue(!korisnici.isEmpty());
-	//	for(KorisnikUsluge a: korisnici) {
-	//		assertTrue(a.getStraniKljuc().getId == foreignKey)
-	//	}
-	//}
+	
 	
 }

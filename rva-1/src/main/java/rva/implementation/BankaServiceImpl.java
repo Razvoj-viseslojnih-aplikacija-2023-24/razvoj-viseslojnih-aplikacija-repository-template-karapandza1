@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import rva.models.Banka;
 import rva.repository.BankaRepository;
 import rva.services.BankaService;
+
 @Component
 public class BankaServiceImpl implements BankaService {
 	

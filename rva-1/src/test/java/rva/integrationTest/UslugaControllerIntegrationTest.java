@@ -19,6 +19,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 
 import rva.models.Usluga;
+
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class UslugaControllerIntegrationTest {
@@ -108,22 +109,72 @@ class UslugaControllerIntegrationTest {
 		assertEquals(usluga.getDatumUgovora(),response.getBody().getDatumUgovora());
 	}
 	
+	@Test
+	@Order(5)
+	void testUpdateUsluga() {
+		
+		Usluga usluga = new Usluga();
+		usluga.setNaziv("PUT naziv");
+		usluga.setOpisUsluge("PUT opisUsluge");
+		usluga.setProvizija(2.3);
+		Date date = new Date();
+		
+		usluga.setDatumUgovora(date);
+		
+		HttpEntity<Usluga> entity = new HttpEntity<Usluga>(usluga);
+		getHighestId();
+		ResponseEntity<Usluga> response = template
+				.exchange("/usluga/id/"+highestId, HttpMethod.PUT, entity, Usluga.class);
+		
+		assertEquals(200, response.getStatusCode().value());
+		
+		assertEquals(usluga.getNaziv(), response.getBody().getNaziv());
+		assertEquals(usluga.getProvizija(), response.getBody().getProvizija());
+		assertEquals(usluga.getOpisUsluge(), response.getBody().getOpisUsluge());
+		assertEquals(usluga.getDatumUgovora(),response.getBody().getDatumUgovora());
+		
+	}
+	
+	@Test
+	@Order(6)
+	void testDeleteUsluga() {
+		getHighestId();
+		ResponseEntity<String> response = template.exchange("/usluga/id/"+highestId, HttpMethod.DELETE, null, String.class);
+		assertEquals(200, response.getStatusCode().value());
+		assertTrue(response.getBody().contains("has been deleted"));
+	}
 	
 	
+	@Test
+	@Order(7)
+	void testGetUslugeByKorisnici() {
+		int foreignKey = 1;
+		ResponseEntity<List<Usluga>> response = template
+				.exchange("/usluga/korisnikUsluge/"+foreignKey, HttpMethod.GET, null, new ParameterizedTypeReference<List<Usluga>>() {});
+		
+		int statusCode = response.getStatusCode().value();
+		List<Usluga> usluge = response.getBody();
+		
+		assertEquals(200,statusCode);
+		assertNotNull(usluge.get(0));
+		for(Usluga u: usluge) {
+			assertTrue(u.getKorisnik().getId()==foreignKey);
+		}
+	}
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+	@Test
+	@Order(8)
+	void testGetUslugeByFilijale() {
+		int foreignKey = 1;
+		ResponseEntity<List<Usluga>> response = template
+				.exchange("/usluga/filijala/"+foreignKey, HttpMethod.GET,null, new ParameterizedTypeReference<List<Usluga>>() {});
+		List<Usluga> usluge = response.getBody();
+		assertEquals(200,response.getStatusCode().value());
+		assertTrue(!usluge.isEmpty());
+		for(Usluga u: usluge) {
+			assertTrue(u.getFilijala().getId()==foreignKey);
+		}
+	}
 	
 	
 	

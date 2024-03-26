@@ -10,6 +10,7 @@ import rva.models.Banka;
 import rva.models.Filijala;
 import rva.repository.FilijalaRepository;
 import rva.services.FilijalaService;
+
 @Component
 public class FilijalaServiceImpl implements FilijalaService {
 
