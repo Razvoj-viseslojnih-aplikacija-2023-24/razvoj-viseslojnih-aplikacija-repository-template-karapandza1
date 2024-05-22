@@ -1,1 +1,81 @@
-<p>home works!</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="home.component.css">
+</head>
+<body>
+    <header>
+        <h1>POČETNA STRANICA</h1>
+        <nav>
+            <ul>
+                <li><a href="http://localhost:4200/author">O autoru</a></li>
+                <li><a href="#services">Usluge</a></li>
+                <li><a href="http://localhost:4200/about">O nama</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <h2>Dobrodošli na naš sajt</h2>
+        <p>Vaš partner za uspeh</p>
+    </section>
+    
+    <section class="features">
+        <h2>Naše prednosti</h2>
+        <div class="feature">
+            <img src="assets/images/kvalitet.jpg" alt="Feature 1">
+            <h3>Kvalitet</h3>
+            <p>Garantujemo vrhunski kvalitet naših usluga.</p>
+        </div>
+        <div class="feature">
+            <img src="assets/images/innovation.jpeg" alt="Feature 2">
+            <h3>Inovacije</h3>
+            <p>Uvek u korak sa najnovijim tehnološkim trendovima.</p>
+        </div>
+        <div class="feature">
+            <img src="assets/images/support.jpg" alt="Feature 3">
+            <h3>Podrška</h3>
+            <p>Naša podrška je dostupna 24/7.</p>
+        </div>
+    </section>
+    
+    <section id="services" class="services">
+        <h2>Usluge</h2>
+        <div class="service">
+            <h3>Registracija</h3>
+            <p>Unos i upravljanje podacima o korisnicima.</p>
+        </div>
+        <div class="service">
+            <h3>Sve vrste bankarskih usluga</h3>
+            <p>Zahtevi za podizanje kredita, podizanje gotovine, provera stanja sredstava na racunu.</p>
+        </div>
+        <div class="service">
+            <h3>Konsultacije</h3>
+            <p>Pruzamo mogucnost kontaktiranja naseg strucnog osoblja 24/7</p>
+        </div>
+    </section>
+    
+    <section id="contact" class="contact">
+        <h2>Kontaktirajte nas</h2>
+        <form>
+            <label for="name">Ime:</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="message">Poruka:</label>
+            <textarea id="message" name="message" required></textarea>
+            
+            <button type="submit">Pošalji</button>
+        </form>
+    </section>
+    
+    <footer>
+        <p>&copy; 2024 Marko Karapandžić. Sva prava zadržana.</p>
+    </footer>
+</body>
+</html>

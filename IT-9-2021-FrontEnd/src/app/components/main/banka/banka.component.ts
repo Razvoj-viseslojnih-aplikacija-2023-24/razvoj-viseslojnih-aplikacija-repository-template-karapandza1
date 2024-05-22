@@ -1,10 +1,12 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { BankaService } from 'src/app/service/banka.service';
 import { Banka } from 'src/app/models/banka';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { BankaDialogComponent } from '../../dialogs/banka-dialog/banka-dialog.component';
+import { MatSort } from '@angular/material/sort';
+import { MatPaginator } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-banka',
@@ -16,6 +18,10 @@ export class BankaComponent implements OnInit, OnDestroy {
   displayedColumns = ['id','naziv','kontakt','pib','actions'];
   dataSource!:MatTableDataSource<Banka>;
   subscribtion!:Subscription;
+
+  
+  @ViewChild(MatSort, {static:false}) sort!:MatSort;
+  @ViewChild(MatPaginator, {static:false}) paginator!:MatPaginator;
 
   constructor(private service:BankaService, public dialog:MatDialog){}
   
@@ -32,6 +38,8 @@ export class BankaComponent implements OnInit, OnDestroy {
       (data)=> {
         //console.log(data);
         this.dataSource = new MatTableDataSource(data);
+        this.dataSource.sort = this.sort;
+        this.dataSource.paginator = this.paginator;
       }
     ),
     (error:Error)=>{
@@ -50,4 +58,12 @@ export class BankaComponent implements OnInit, OnDestroy {
       }
     )
   }
+
+  public applyFilter(filter:any){
+    filter=filter.target.value;
+    filter=filter.trim();
+    filter = filter.toLocaleLowerCase();
+    this.dataSource.filter = filter;
+  }
+  
 }
