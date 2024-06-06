@@ -36,7 +36,7 @@
        
 
        <div class="form">
-        <mat-select [compareWith]="compare" placeholder="Korisnik" name="Korisnik" [disabled]="flag==3" [(ngModel)]="data.korisnik" required>
+        <mat-select [compareWith]="compare" class="form-field" placeholder="Korisnik" name="Korisnik" [disabled]="flag==3" [(ngModel)]="data.korisnik" required>
             <mat-option *ngFor="let korisnik of korisnici" [value]="korisnik">
                 {{korisnik.maticniBroj}}
             </mat-option>

@@ -60,13 +60,14 @@ export class UslugaComponent implements OnInit, OnDestroy, OnChanges {
   public openDialog(flag:number, id?:number, naziv?:string, opisUsluge?:string, datumUgovora?:Date, provizija?:number,  korisnik?:KorisnikUsluge){
     const dialogRef = this.dialog.open(UslugaDialogComponent, {data:{id,naziv, opisUsluge,datumUgovora,provizija,korisnik}});
     dialogRef.componentInstance.flag = flag;
+    dialogRef.componentInstance.data.filijala=this.childSelectedFilijala;
     dialogRef.afterClosed().subscribe(
       (result)=>{
         if(result==1){
           this.loadData();
         }
       }
-    )
+    );
   }
   public applyFilter(filter:any){
     filter=filter.target.value;
